@@ -1,1 +1,2 @@
-Welcome to the project wiki!
+> [!NOTE]  
+> Welcome to the project wiki!
