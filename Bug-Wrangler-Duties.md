@@ -38,7 +38,7 @@ For well defined issues with a clear resolution that are unlikely to be consider
 
 Where the report is clearly related to a specific branch then apply the relevant "branch: *" labels.
 
-Where appropriate, consider who might be best placed to help the poster or progress the issue in some way. Tag those people in a message in the issue. Where the issue appears to be specific to a given platform then tag the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl.org/policies/general-supplemental/platforms.html)
+Where appropriate, consider who might be best placed to help the poster or progress the issue in some way. Tag those people in a message in the issue. Where the issue appears to be specific to a given platform then tag the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl-library.org/policies/general/platform-policy/)
 
 #### Tracking issues
 
@@ -91,7 +91,7 @@ Unless a PR has been marked as draft or "WIP" then it should have the labels "ap
 
 Consider the branches that the PR is relevant to and apply the appropriate "branch: *" labels. In some cases it is not clear which branches the author intended the PR to be for. In this case ask the author for clarification.
 
-All PRs should typically have tests associated with them except where indicated by the [testing policy](https://www.openssl.org/policies/technical/testing.html). That policy defines three "tests: *" labels that may be applied to a PR:
+All PRs should typically have tests associated with them except where indicated by the [testing policy](https://openssl-library.org/policies/technical/testing/). That policy defines three "tests: *" labels that may be applied to a PR:
 
 - tests: present
 - tests: exempted
@@ -105,7 +105,7 @@ Consider the severity of the issue the PR is addressing and, if appropriate, app
 
 If the author of the PR does not have a CLA on file and is seeking for their submission to be treated as trivial apply the "cla: trivial" label. If the submission is clearly not trivial then provide guidance to the author on how to submit a CLA.
 
-As for issues, consider who might be best placed to review the PR. If someone specific would be good then assign that person as a reviewer. Where the PR appears to be specific to a given platform then assign the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl.org/policies/general-supplemental/platforms.html)
+As for issues, consider who might be best placed to review the PR. If someone specific would be good then assign that person as a reviewer. Where the PR appears to be specific to a given platform then assign the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl-library.org/policies/general/platform-policy/)
 
 ### Reviewing old issues/PRs
 
