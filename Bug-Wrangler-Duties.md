@@ -1,129 +1,88 @@
+## How to handle new issues
+
+The wrangling should ensure that all incoming issues are looked at and properly triaged and the reporter gets to know whether their issue is going to be handled by the team or whether we depend on the broader community to resolve the issue. No issues should stay open for an indefinite period of time.
+
 ## Duty Roster
 
-- Rotation Period: Every two weeks.
-- Rotation Policy: Engineers are rotated regularly to ensure fresh perspectives and prevent burnout.
-- The respective Bug Wrangler issues on the [Development Board](https://github.com/orgs/openssl/projects/20/views/1) represents a person on duty.
+* Rotation Period: Every week  
+* Why: Engineers are rotated regularly to ensure fresh perspectives and prevent burnout.  
+* When is the next wrangler assigned: On Thursday on one of the stand ups depending on who is the assignee.  
+* When the role starts and ends: From Monday wrangling meeting to the next Monday wrangling meeting
 
 ## Responsibilities
 
-The responsibilities of the Bug/PR Wrangler fall into two halves:
+The responsibility is purely a triage of newly incoming issues in the openssl/openssl repository:
 
- - Handling new/current issues/PRs
- - Reviewing old issues/PRs
+* Closing obvious spam or invalid issues  
+* Triaging the type of the issue with the *triaged:* label  
+* Triaging the initial priority of the issue for the team with the *help wanted* label  
+* Contact (tag) an engineer if the issue appears to be urgent (i.e., a recent regression)  and it is clear who should be informed.
 
-### Handling new/current issues/PRs
+The Bug Wranglers look at every issue newly opened on or after the wrangling meeting they started their role. It is their responsibility to assign the *triaged* label and possibly the *help wanted* label on each new issue.
 
-The responsibilities for new/current issues/PRs listed here can be performed by any committer. However it is the Wrangler's responsibility to be the fallback person, i.e. if no one else has done this for an issue/PR within a reasonable time frame (e.g. one business day), then the Wrangler should do it.
+## Non-responsibilities
 
-#### Issues
+The Bug Wrangler **should not try** to do any of the following activities:
 
-Every issue that is raised should be triaged.
+* Fixing the issue outright regardless of how simple the patch would be  
+* Assigning the issue to a developer directly (except for obviously urgent regressions)  
+* Investigating a bug report besides simple checking (by code inspection) which branches it possibly applies to
 
- - Obvious spam or nonsensical issues should simply be closed. Optionally, you may include some warning or guidance to the poster in the closure message if appropriate. In the case of obviously offensive or advertising content, or in the case of repeat offenders, consider blocking the user.
- - Questions about OpenSSL usage should be converted into a discussion in the "Q & A" Category
- - Other issues should be categorised into one of:
-   - Bug. The issue is reporting a bug in OpenSSL code
-   - Cleanup. The issue deals with cleanup of comments/docs (i.e. not requiring code to be altered significantly)
-   - Design. The issue deals with a design document
-   - Documentation. The issue reports problems with documentation
-   - Feature. The issue requests a new feature
-   - Performance. The issue is related to performance
-   - Refactor. The issues proposes or discusses code refactoring
+## Triage process in detail
 
-Each issue when opened will typically have an "issue: *" label automatically applied to it when the issue was created (depending on which issue template the original poster used when creating the issue). In some cases there may be no label at all if the user chose to open a "blank" issue. This label can be used as a "hint" as to the content contained within the issue according to the original poster. However these are often wrong, so treat them with caution. You should remove the "issue: *" label and replace it with a "triaged: *" label as appropriate for the category that you decided above.
+- The Bug Wrangler **closes** the obvious spam or nonsensical issues. Optionally, you may include some warning or guidance to the poster in the closure message if appropriate. In the case of obviously offensive or advertising content, or in the case of repeat offenders, consider blocking the user by asking the admins or directors.  
+- The Bug Wrangler **converts** questions about OpenSSL usage or building into GitHub Discussion entries in the "Q & A" Category. Do not use the *triaged: question* label, it is there only for historic purposes.  
+- Other issues should be categorised into one of:  
+  - **Bug** – The issue is reporting a bug in OpenSSL code.  
+  - **Cleanup** – The issue deals with cleanup of comments/docs (i.e., reformatting a comment or other code, a minor typo fix not requiring code to be altered functionally, etc.).  
+  - **Design** – The issue deals with a design document according to the [Design Process Policy](https://openssl-library.org/policies/technical/design-process/).  
+  - **Documentation** – The issue reports problems or enhancements of the documentation.  
+  - **Feature** – The issue requests or suggests a new feature or enhancement.  
+  - **Performance** – The issue is related to performance.  
+  - **Refactor** – The issues proposes or discusses code refactoring.  
+  - **Test** – The issue is purely about a problem in a test or a missing coverage.
 
-Consider the severity of the issue. If the issue describes a bug that is newly introduced compared to a previous version then apply the "severity: regression" label. If the issue describes something important or significant justifying priority attention from the contractor team then apply the "severity: important" label.
+Each issue when opened will typically have an *issue: xxx* label automatically applied to it when the issue was created (depending on which issue template the original poster used when creating the issue). In some cases there may be no label at all if the user chose to open a "blank" issue. This label can be used as a "hint" as to the content contained within the issue according to the original poster. However these are often wrong, so treat them with caution. The Bug Wrangler **removes** the *issue: xxx* label and **replaces** it with an appropriate *triaged: xxx* label from one of the categories above. Exceptionally there might be multiple *triaged: xxx* labels applied.
 
-For well defined issues with a clear resolution that are unlikely to be considered a priority by the contractor team apply the "help wanted" label. If the resolution is likely to be very simple and easily understood by newcomers to the project then additionally apply the "good first issue" label.
+If the issue describes a bug that is newly introduced compared to a previous version then the Bug Wrangler **applies** the *severity: regression* label.
 
-Where the report is clearly related to a specific branch then apply the relevant "branch: *" labels.
+For issues that are invalid or unwanted (i.e., RFEs for features that we do not want), the Bug Wrangler **applies** an appropriate *resolved: xxx* label. The Wrangler **adds** a comment with reasoning for applying the label.  If it is really obvious such an issue can **be closed** immediately, otherwise it will be closed at the Wrangling Meeting after a review.
 
-Where appropriate, consider who might be best placed to help the poster or progress the issue in some way. Tag those people in a message in the issue. Where the issue appears to be specific to a given platform then tag the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl-library.org/policies/general/platform-policy/)
+For issues that the Wrangler considers to be unlikely a priority for the team the Bug Wrangler **applies** the *help wanted* label. If the resolution is likely to be very simple and easily understood by newcomers to the project then additionally the *good first issue* label should be **applied**. When adding the *help wanted* label, **add** the following comment:
 
-#### Tracking issues
+*Please note we are looking for community help implementing this issue. Please comment if you are interested in fixing the bug/implementing the feature or if you have reasons why this bug or feature is important enough so we should consider it with higher priority than other requests. The issue will be closed after 1 year otherwise.*
 
-Issues should be tracked on the Bug Wrangler board, described [below](#BugWrangler).  The Bug Wrangler should categorize incoming issues to one of the available categories via the boards kanban view.  The categories and their descriptions are:
+Where the report is clearly related to a specific branch and the issue is unlikely to apply to all current branches, the relevant *branch: xxx* labels should be **applied**.
 
-* Investigating 
+If it is obvious that the issue is missing information that is necessary for fixing the issue or implementing the feature, the Bug Wrangler **asks** the reporter for providing the missing information and **applies** the *waiting-for: contributor response* label. The Bug Wrangler **reviews** all the issues (not PRs) with this label periodically and **closes** those where there was no response in a week. The Bug Wrangler **clears** the label and **processes** the issues where the information was provided by the reporter appropriately. There should be no issues with the *waiting-for: contributor* label opened for an extended period of time.
 
-  Issues for which a disposition cannot  be immediately determined should go here.  Placing an issue here typically entails adding a comment to the issue  asking a clarifying question to enable determination of where the issue should be further categorized to.  As part of the Bug Wrangler duties, this category should be regularly revisited to see if a reporter has updated the issue with the requested information to further determine its disposition
+If it is clear that the issue requires urgent attention of the team, the Bug Wrangler **brings up** the issue at the nearest engineering stand up meeting and applies the *severity: important* label. If the issue could be possibly assessed as a security issue, the Wrangler **notifies** the SRT team by sending an e-mail to openssl-security@openssl.org.
 
-* Consider For Current Release
+All the issues for which the Bug Wrangler does **not** assign the *help wanted* label must be **added** to the Development Board with the *Pre-refinement* state.
 
-   Issues which appear to be sufficiently important that we should consider making room for them during the current development cycle should get categorized here.  During our Refinement meeting, as time/capacity allows, issues will be drawn from this list and added to the development and project planning boards for refinement and scheduling.
+## Wrangling Meeting
 
-* Consider For Future Minor Release
+The Wrangling Meeting is a place where all the issues that the Bug Wrangler added to the Development Board are briefly reviewed and properly assigned to the development team backlog.
 
-   Issues which appear to be needing attention from the core openssl team, but are not especially time sensitive may be placed here, and will be drawn from during the construction of future project plans.
+### Attendees
 
-* Consider for Future Major Release
+* The current Bug Wrangler whose duty ends at the meeting  
+* The next Bug Wrangler whose duty starts at the meeting  
+* The Engineering Manager from the Corporation and/or additional people from the Corporation as designated by the respective manager  
+* The Engineering Manager (CTO) from the Foundation and/or additional people from the Foundation as designated by the respective manager
 
-   Issues may be placed here if they both require work from the core openssl staff, and, for whatever reason are considered not feasible for a minor release.  These include issues for which the needed change would be ABI breaking, or are otherwise inappropriate for minor release inclusion.  Issues from this list will be considered during the construction of major release project planning.
+### Responsibilities
 
-* Community
+* To **finish the triage** of the issues where the Bug Wrangler was not able to finish the triage on their own.  
+* To **review the new issues** to be handled by the team and assign the priority on the Backlog  
+* To **ensure** that the Backlog is kept at **manageable** size by **removing** low priority issues from the backlog and **assigning** the *help wanted* label to them  
+* Tuning the process to achieve expected KPIs.
 
-   Issues may be placed in this category if the issue is valid, but it is deemed that the core openssl staff is not likely to commit time or resources to the issue.  Issues categorized here should also have the "help wanted" label applied to them
+## Time periods
 
-* Inactive
+This is a summary of the time periods applicable to issues.
 
-   Issues may be placed here if the reporter has not responded to a request for information, or the issue has for whatever reason, appeared to go stale.  Current rule of thumb is an issue without an update for 6 months can be considered stale.  Issues placed in this category should also have the "inactive" label applied, and a comment added by the Wrangler indicating that the issue is considered stale, and will be closed at the completion of the current development cycle, baring an update from the reporter between the time of the comment and the end of the development cycle.  The inactive list should be periodically reviewed for such incoming comments and, if such a comment is received, the issue should be re-triaged.
-
-#### Resolving Issues
-
-Issues that will be fixed by a PR should be automatically closed when the PR fixing the issue is merged (via the "Fixes" keyword in the commit). Sometimes this doesn't work correctly (for example if the PR omits the "Fixes" keyword, or if the PR is only applied to release specific branches and not master). In such cases the issue should be closed manually, noting the PR that fixed the issue.
-
-In other cases a natural resolution to the issue has been found. In these cases apply one of the relevant "resolved" labels:
-
- - Not a bug. In cases where an issue is reporting a bug (i.e. it has the "triaged: bug" label), but the reported issue is in fact not actually a bug, then apply the "resolved: not a bug" label.
- - Won't fix. In some cases we will decide not to fix an issue. For example because it is only present in branches that are no longer supported. In these cases apply the "resolved: wont fix" label.
-
-Sometimes an issue is identified as being a duplicate of some other issue. In these cases one of the issues will be closed in favour of the other one. Typically the older issue is left open and the newer issue is closed. However this may not always be appropriate (for example if there was significant investigation and notes made in the newer issue compared to an older issue). Select which issue to close and mark it with the "Duplicate of #XXXX" message (replacing XXXX with the number of the other issue).
-
-Typically you should not use the "resolved: fixed" or "resolved: duplicate" labels (you should just close the issues as described above).
-
-The "resolved: answered" label may also be used in some cases. Questions should typically have been converted to discussions and are therefore no longer being tracked as an issue (and so don't need this label). Historical issues that were triaged as questions may still exist. Or sometimes an issue is reclassified as a question after first having been triaged as something else. If the question has been answered then apply the "resolved: answered" label.
-
-#### PRs
-
-Newly opened PRs should be assessed and appropriate labels applied to them.
-
-Unless a PR has been marked as draft or "WIP" then it should have the labels "approval: otc review pending" and "approval: review pending" applied to it. Approvers are expected to remove these labels as approvals are achieved.
-
-Consider the branches that the PR is relevant to and apply the appropriate "branch: *" labels. In some cases it is not clear which branches the author intended the PR to be for. In this case ask the author for clarification.
-
-All PRs should typically have tests associated with them except where indicated by the [testing policy](https://openssl-library.org/policies/technical/testing/). That policy defines three "tests: *" labels that may be applied to a PR:
-
-- tests: present
-- tests: exempted
-- tests: deferred
-
-Consider and apply the appropriate label as per the policy. If no tests are present (and the PR is not exempted, and tests are not being deferred as per the policy) then apply the "hold: tests needed" label.
-
-Apply one of the "triaged: *" labels as described for issues above depending on whether the PR is fixing a bug, implementing a feature, providing documentation, etc.
-
-Consider the severity of the issue the PR is addressing and, if appropriate, apply one of the "severity: regression" or "severity: important" labels as described for issues above.
-
-If the author of the PR does not have a CLA on file and is seeking for their submission to be treated as trivial apply the "cla: trivial" label. If the submission is clearly not trivial then provide guidance to the author on how to submit a CLA.
-
-As for issues, consider who might be best placed to review the PR. If someone specific would be good then assign that person as a reviewer. Where the PR appears to be specific to a given platform then assign the platform maintainers (if any) as shown [in the platform policy tables](https://www.openssl-library.org/policies/general/platform-policy/)
-
-### Reviewing old issues/PRs
-
-Old issues and PRs should be periodically reviewed to see if they can be closed.
-
-Issues that have been marked with a "resolved" label and have seen no activity for four weeks can simply be closed - typically with a message indicating that the issue is being closed because it has been resolved.
-
-Consider whether old issues/PR are still relevant. It may be appropriate to ask the original poster/author whether the issue/PR is still relevant to them.
-
-Clearly identified bugs/documentation problems should not be closed unless they are fixed or otherwise marked as resolved.
-
-Sometimes features are later implemented, but an original issue requesting the feature is never closed. Consider old feature requests and close them if the feature is now available in recent versions of OpenSSL (or in master).
-
-### <a name="BugWrnagler"></a>Bug Wrangler board
-
-The [Bug Wrangler Project Board](https://github.com/orgs/openssl/projects/16/views/1) is there to help Bug Wranglers to perform their duties. Every new issue and PR in openssl/openssl repository is being added to this project board automatically in the Todo state. To see which issues and PR need a review by the Bug Wrangler, just look at the Todo state at the Bug Wrangler board.
-
-Removal of PRs and issues from the Bug Wrangler board:
-
-- Issues should be removed from the Bug Wrangler board when they are present on / processed by another board (like the Development Board or any Project Board x.y.z Planning)
-- PR's which have been triaged according to the documentation in "PRs" above no longer need to be wrangled, and should be removed from the board.  There is a "PR's for review/merge column" on the bug wrangler board where prs can be assigned for batch removal if that is convenient for the wrangler
+* Maximum period of initial response to a new issue – 1 week  
+* Closure of an issue with *waiting for: reporter* – 1 week (with possible exceptions, if the reporter indicates in a comment that they won’t be able to respond in a week)  
+* Service of an individual wrangler – 1 week  
+* Closure of an issue with *help wanted* without any activity that would warrant extending the period – 1 year
