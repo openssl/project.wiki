@@ -66,7 +66,7 @@ The Wrangling Meeting is a place where all the issues that the Bug Wrangler adde
 
 ### Attendees
 
-* The current Bug Wrangler whose duty ends at the meeting  
+* The [current Bug Wrangler](https://github.com/openssl/project/issues/902) whose duty ends at the meeting  
 * The next Bug Wrangler whose duty starts at the meeting  
 * The Engineering Manager from the Corporation and/or additional people from the Corporation as designated by the respective manager  
 * The Engineering Manager (CTO) from the Foundation and/or additional people from the Foundation as designated by the respective manager
