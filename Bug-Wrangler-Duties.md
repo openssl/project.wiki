@@ -58,7 +58,7 @@ If it is obvious that the issue is missing information that is necessary for fix
 
 If it is clear that the issue requires urgent attention of the team, the Bug Wrangler **brings up** the issue at the nearest engineering stand up meeting and applies the *severity: important* label. If the issue could be possibly assessed as a security issue, the Wrangler **notifies** the SRT team by sending an e-mail to openssl-security@openssl.org.
 
-All the issues for which the Bug Wrangler does **not** assign the *help wanted* label must be **added** to the Development Board with the *Pre-refinement* state.
+All the issues for which the Bug Wrangler does **not** assign the *help wanted* label must be **added** to the Development Board with the *Wrangling* state.
 
 ## Wrangling Meeting
 
