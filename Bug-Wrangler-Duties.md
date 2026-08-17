@@ -7,7 +7,7 @@ The wrangling should ensure that all incoming issues are looked at and properly 
 * Rotation Period: Every week  
 * Why: Engineers are rotated regularly to ensure fresh perspectives and prevent burnout.  
 * When is the next wrangler assigned: On Thursday on one of the stand ups depending on who is the assignee.  
-* When the role starts and ends: From Monday wrangling meeting to the next Monday wrangling meeting
+* When the role starts and ends: From Monday wrangling meeting to the next Monday wrangling meeting _(As the Monday wrangling meeting is on Monday morning UTC, there can be leftover issues from the weekend to be wrangled by the new wrangler.)_
 
 ## Responsibilities
 
