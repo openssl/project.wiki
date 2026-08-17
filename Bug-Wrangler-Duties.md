@@ -60,6 +60,8 @@ If it is clear that the issue requires urgent attention of the team, the Bug Wra
 
 All the issues for which the Bug Wrangler does **not** assign the *help wanted* label must be **added** to the Development Board with the *Wrangling* state.
 
+[List of issues to be still wrangled](https://github.com/openssl/openssl/issues?q=is%3Aissue%20state%3Aopen%20-label%3A%22help%20wanted%22%20no%3Aproject%20created%3A%3E2026-07-01)
+
 ## Wrangling Meeting
 
 The Wrangling Meeting is a place where all the issues that the Bug Wrangler added to the Development Board are briefly reviewed and properly assigned to the development team backlog.
